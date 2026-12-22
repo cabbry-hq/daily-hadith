@@ -12,8 +12,8 @@ Item ID: `iehifndgldbgeggdfpojnhnhpiljooof`
 - **Icon**: `public/icon/128.png`
 - **Screenshots**: `screenshot-1.png` to `screenshot-5.png`
 - **Promo tiles**: `promo-small-440x280.png`, `promo-marquee-1400x560.png`
-- **Homepage**: https://github.com/inj-src/daily-hadith
-- **Support**: https://github.com/inj-src/daily-hadith/issues
+- **Homepage**: https://github.com/cabbry-hq/daily-hadith
+- **Support**: https://github.com/cabbry-hq/daily-hadith/issues
 
 ### Description
 
@@ -31,9 +31,9 @@ The page
 • Works offline
 
 Private
-No account, no ads, no analytics. Your settings stay on your device and nothing is sent anywhere.
+No account, no ads, no analytics. Your settings stay on your device.
 
-Free and open source: https://github.com/inj-src/daily-hadith
+Free and open source: https://github.com/cabbry-hq/daily-hadith
 
 The hadith text and translations are from HadeethEnc.com, unmodified. This extension is not affiliated with HadeethEnc.com.
 ```
@@ -44,7 +44,7 @@ The hadith text and translations are from HadeethEnc.com, unmodified. This exten
 - **`favicon`**: `Shows the icons Chrome has already saved for the websites the user adds as shortcuts on the new tab page.`
 - **Remote code**: no
 - **Data usage**: nothing ticked, and all three certifications
-- **Privacy policy**: https://github.com/inj-src/daily-hadith/blob/main/PRIVACY.md
+- **Privacy policy**: https://github.com/cabbry-hq/daily-hadith/blob/main/PRIVACY.md
 
 ## Distribution
 

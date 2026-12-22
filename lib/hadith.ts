@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import languages from "@/data/languages.json";
+import { downloaded, refresh } from "@/lib/remote";
 
 export type Hadith = { id: number; text: string; source: string };
 export type Language = { code: string; name: string; tag: string; dir: "ltr" | "rtl" };
@@ -37,11 +38,13 @@ type Loaded = { language: Language; hadiths: Hadith[] };
 const cache = new Map<string, Loaded>();
 
 export async function loadHadiths(code: string): Promise<Loaded> {
-  const loaded = cache.get(code) ?? {
-    language: languageFor(code)!,
-    hadiths: await files[`../data/hadiths/${code}.json`]!(),
-  };
+  const ready = cache.get(code);
+  if (ready) return ready;
+  // The list that came with the extension is for the first tab and for being offline.
+  const hadiths = downloaded(code) ?? (await files[`../data/hadiths/${code}.json`]!());
+  const loaded = { language: languageFor(code)!, hadiths };
   cache.set(code, loaded);
+  void refresh(code);
   return loaded;
 }
 

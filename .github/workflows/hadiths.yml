@@ -1,0 +1,49 @@
+# Downloads the hadiths listed in data/picks.json in every language and commits them. The
+# extension reads data/hadiths from main, so that commit reaches everyone within hours.
+#
+# Runs when data/picks.json changes on main, and then downloads only what's new. Run by hand
+# (Actions → Hadiths → Run workflow) with "all" ticked, it downloads every text again, to pick up
+# corrections made by HadeethEnc; that is slow. When a hadith can't be used, the run fails and nothing changes.
+name: Hadiths
+
+on:
+  push:
+    branches: [main]
+    paths: [data/picks.json]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Download every text again, to pick up corrections (slow)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hadiths-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The newest commit, not the one that started the run: an earlier run may have added one.
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node scripts/fetch-hadiths.mjs ${{ inputs.all && '--all' || '' }}
+      - name: Commit the new text
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "::notice::Nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the hadiths from HadeethEnc"
+          git pull --rebase
+          git push

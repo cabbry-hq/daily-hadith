@@ -19,7 +19,7 @@ export default defineConfig({
       browser_specific_settings: {
         gecko: {
           id: "daily-hadith@cabbry.com",
-          // Firefox shows this when the add-on is installed. Nothing is sent anywhere.
+          // Firefox shows this when the add-on is installed. Only the hadith list is downloaded.
           data_collection_permissions: { required: ["none"] },
         },
       },
