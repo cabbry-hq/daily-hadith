@@ -3,10 +3,21 @@ import { useId, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { gradientSeeds, sceneFor, scenes, seedFor, type BackgroundSettings } from "@/lib/background";
+import {
+  colorFor,
+  colorOfHue,
+  colors,
+  gradientSeeds,
+  hueOf,
+  sceneFor,
+  scenes,
+  seedFor,
+  type BackgroundSettings,
+} from "@/lib/background";
 
 type Props = {
   settings: BackgroundSettings;
@@ -18,6 +29,7 @@ type Props = {
 export function BackgroundPicker({ settings, update, day, className }: Props) {
   const scene = sceneFor(settings, day);
   const seed = seedFor(settings, day);
+  const color = colorFor(settings, day);
 
   return (
     <Popover>
@@ -30,6 +42,7 @@ export function BackgroundPicker({ settings, update, day, className }: Props) {
         <Tabs value={settings.kind} onValueChange={(kind) => update({ kind: kind as BackgroundSettings["kind"] })}>
           <TabsList className="w-full">
             <TabsTrigger value="gradient">Gradient</TabsTrigger>
+            <TabsTrigger value="solid">Solid</TabsTrigger>
             <TabsTrigger value="nature">Nature</TabsTrigger>
           </TabsList>
 
@@ -45,6 +58,22 @@ export function BackgroundPicker({ settings, update, day, className }: Props) {
             <Button variant="ghost" size="sm" onClick={() => update({ seed: Math.floor(Math.random() * 2 ** 31) })}>
               <Shuffle /> Make a new one
             </Button>
+          </Panel>
+          <Panel
+            kind="solid"
+            daily={settings.color === null}
+            setDaily={(on) => update({ color: on ? null : color })}
+            options={colors.map((c) => ({ id: c.value, name: c.name, color: c.value }))}
+            shown={color}
+            pick={(id) => update({ color: id })}
+          >
+            <Slider
+              aria-label="Any colour"
+              max={359}
+              value={[hueOf(color)]}
+              onValueChange={([hue]) => update({ color: colorOfHue(hue!) })}
+              className="h-8 px-1 **:data-[slot=slider-range]:bg-transparent **:data-[slot=slider-track]:h-3 **:data-[slot=slider-track]:bg-[linear-gradient(to_right_in_oklch_longer_hue,oklch(0.5_0.12_0),oklch(0.5_0.12_359.9))]"
+            />
           </Panel>
           <Panel
             kind="nature"
@@ -68,29 +97,31 @@ export function BackgroundPicker({ settings, update, day, className }: Props) {
   );
 }
 
+const NOUNS = { gradient: "gradient", solid: "colour", nature: "photo" };
+
 type PanelProps = {
   kind: BackgroundSettings["kind"];
   daily: boolean;
   setDaily: (on: boolean) => void;
-  options: { id: string; name: string; image: string }[];
+  options: { id: string; name: string; image?: string; color?: string }[];
   shown: string;
   pick: (id: string) => void;
-  /** One small button. */
+  /** One small control, as tall as a small button. */
   children: ReactNode;
 };
 
-/** Both tabs share this layout, so switching between them never changes the size. */
+/** All tabs share this layout, so switching between them never changes the size. */
 function Panel({ kind, daily, setDaily, options, shown, pick, children }: PanelProps) {
   const id = useId();
   return (
     <TabsContent value={kind} className="grid grid-cols-1 gap-2">
       <div className="flex items-center justify-between px-1 py-1.5">
-        <Label htmlFor={id}>New {kind === "nature" ? "photo" : "gradient"} every day</Label>
+        <Label htmlFor={id}>New {NOUNS[kind]} every day</Label>
         <Switch id={id} checked={daily} onCheckedChange={setDaily} />
       </div>
       <ToggleGroup
         type="single"
-        aria-label={kind === "nature" ? "Photo" : "Gradient"}
+        aria-label={NOUNS[kind]}
         spacing={1.5}
         className="grid w-full grid-cols-4"
         value={shown}
@@ -104,7 +135,11 @@ function Panel({ kind, daily, setDaily, options, shown, pick, children }: PanelP
             aria-label={o.name}
             className="aspect-3/2 h-auto w-full overflow-hidden p-0 ring-offset-2 ring-offset-popover hover:opacity-85 data-[state=on]:ring-2 data-[state=on]:ring-foreground"
           >
-            <img src={o.image} alt="" className="size-full object-cover" />
+            {o.image ? (
+              <img src={o.image} alt="" className="size-full object-cover" />
+            ) : (
+              <span className="size-full rounded-[inherit] border border-white/15" style={{ background: o.color }} />
+            )}
           </ToggleGroupItem>
         ))}
       </ToggleGroup>

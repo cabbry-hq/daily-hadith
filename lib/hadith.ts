@@ -60,6 +60,12 @@ export function useHadiths(code: string) {
   return loaded;
 }
 
+/** The sources that several hadiths share. A few others are one-off and much longer. */
+export const usualSources = (hadiths: Hadith[]) => {
+  const all = hadiths.map((h) => h.source);
+  return [...new Set(all.filter((source, i) => all.indexOf(source) !== i))];
+};
+
 export const sourceUrl = (h: Hadith, language: Language) =>
   `https://hadeethenc.com/${language.code}/browse/hadith/${h.id}`;
 

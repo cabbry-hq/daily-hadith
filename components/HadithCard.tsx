@@ -7,7 +7,7 @@ import { LanguagePicker } from "@/components/LanguagePicker";
 import { Shortcuts } from "@/components/Shortcuts";
 import { Button } from "@/components/ui/button";
 import { useBackgroundSettings } from "@/lib/background";
-import { dayNumber, hadithForDay, languageFor, sourceUrl, useHadiths } from "@/lib/hadith";
+import { dayNumber, hadithForDay, languageFor, sourceUrl, useHadiths, usualSources } from "@/lib/hadith";
 import { useLanguage } from "@/lib/language";
 import { cn } from "@/lib/utils";
 
@@ -54,17 +54,24 @@ export function HadithCard({ full = false }: { full?: boolean }) {
         <Background settings={background} day={day} />
       </div>
 
-      <header className={cn("flex items-center justify-between gap-3 pt-3 pr-3 pl-6", full && "pt-5 pr-5 pl-8")}>
-        <div className="flex min-w-0 items-center gap-2">
+      <header className={cn("flex items-start justify-between gap-3 pt-3 pr-3 pl-6", full && "pt-5 pr-5 pl-8")}>
+        <div className="flex min-w-0 items-start gap-2">
           {hadith && (
             <a
               href={sourceUrl(hadith, language)}
               target="_blank"
               rel="noreferrer"
-              className="min-w-0 rounded-sm text-sm leading-snug underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white/70"
+              title={hadith.source}
+              className="max-w-80 min-w-0 rounded-sm text-left text-sm leading-snug underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white/70"
             >
-              <bdi lang={language.tag} className={cn("line-clamp-2", language.dir === "rtl" && "font-arabic text-base leading-relaxed")}>
-                {hadith.source}
+              <bdi lang={language.tag} className={cn("block", language.dir === "rtl" && "font-arabic text-base leading-relaxed")}>
+                {/* Reserves the widest usual source, so the arrows stay put from one hadith to the next. */}
+                {usualSources(loaded.hadiths).map((source) => (
+                  <span key={source} aria-hidden className="invisible block h-0 overflow-hidden whitespace-nowrap">
+                    {source}
+                  </span>
+                ))}
+                <span className="line-clamp-2 w-0 min-w-full">{hadith.source}</span>
               </bdi>
               <span className="block text-white/95">HadeethEnc.com</span>
             </a>

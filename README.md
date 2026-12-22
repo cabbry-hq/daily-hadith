@@ -27,9 +27,12 @@ now and then to pick up corrections made by HadeethEnc.
 ## Backgrounds
 
 - **Gradient:** `lib/gradient.ts` turns any whole number into colours and a shape, and `components/GradientBackground.tsx` draws it once on a tiny canvas that the browser stretches, with grain from `public/grain.png` on top. The day number is the default seed. The ready-made ones in the picker are seeds listed in `lib/background.ts`, with pictures in `public/gradients`; redo the pictures if the drawing code changes.
+- **Solid:** a list of colours in `lib/background.ts`, plus a hue slider that keeps the lightness fixed so white text stays readable.
 - **Nature:** photos in `public/scenes`, listed with photographer, link and darkening amount in `data/scenes.json`. They come from Unsplash under the [Unsplash License](https://unsplash.com/license).
 
 The logo is the word حديث ("hadith") in an illuminated medallion: `design/logo.svg`, and `design/logo-small.svg` for the 16 and 32 px icons. The lettering comes from the Amiri font (SIL Open Font License).
+
+In Chrome, the new tab keeps the title "New Tab" and a plain icon (`design/tab-icon.svg`, `public/tab`). It is set as the small manifest icon because Chrome shows that one while the page loads; a `<link rel="icon">` would flicker.
 
 ## Development copy
 

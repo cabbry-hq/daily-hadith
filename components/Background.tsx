@@ -1,7 +1,10 @@
 import { GradientBackground } from "@/components/GradientBackground";
-import { sceneFor, seedFor, type BackgroundSettings } from "@/lib/background";
+import { colorFor, sceneFor, seedFor, type BackgroundSettings } from "@/lib/background";
 
 export function Background({ settings, day }: { settings: BackgroundSettings; day: number }) {
+  if (settings.kind === "solid") {
+    return <div aria-hidden className="absolute inset-0" style={{ background: colorFor(settings, day) }} />;
+  }
   if (settings.kind === "gradient") {
     return (
       <div aria-hidden className="absolute inset-0 overflow-hidden bg-neutral-900">

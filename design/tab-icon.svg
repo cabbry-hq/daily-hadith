@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <mask id="cut">
+    <circle cx="16" cy="16" r="14" fill="#fff"/>
+    <g stroke="#000" stroke-width="2.4" fill="none">
+      <circle cx="16" cy="16" r="7"/>
+      <path id="arm" d="M16 9h15"/>
+      <use href="#arm" transform="rotate(120 16 16)"/>
+      <use href="#arm" transform="rotate(240 16 16)"/>
+    </g>
+  </mask>
+  <rect fill="#9aa0a6" width="32" height="32" mask="url(#cut)"/>
+</svg>
