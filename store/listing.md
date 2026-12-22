@@ -2,10 +2,12 @@
 
 Rebuild the images with `pnpm build && node store/capture.mjs`.
 
+Item ID: `iehifndgldbgeggdfpojnhnhpiljooof`
+
 ## Store listing
 
 - **Name** and **summary**: from the manifest
-- **Category**: Lifestyle › Fun
+- **Category**: Lifestyle › Well-being
 - **Language**: English
 - **Icon**: `public/icon/128.png`
 - **Screenshots**: `screenshot-1.png` to `screenshot-5.png`
