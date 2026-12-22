@@ -1,0 +1,8 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    // Same as WXT's own alias. The shadcn command reads it from here to find the project.
+    "paths": { "@/*": ["./*"] }
+  }
+}

@@ -1,0 +1,242 @@
+[
+ {
+  "code": "ar",
+  "name": "العربية"
+ },
+ {
+  "code": "en",
+  "name": "English"
+ },
+ {
+  "code": "ur",
+  "name": "اردو"
+ },
+ {
+  "code": "es",
+  "name": "Español"
+ },
+ {
+  "code": "id",
+  "name": "Indonesia"
+ },
+ {
+  "code": "ug",
+  "name": "ئۇيغۇرچە"
+ },
+ {
+  "code": "bn",
+  "name": "বাংলা"
+ },
+ {
+  "code": "fr",
+  "name": "Français"
+ },
+ {
+  "code": "tr",
+  "name": "Türkçe"
+ },
+ {
+  "code": "ru",
+  "name": "Русский"
+ },
+ {
+  "code": "bs",
+  "name": "Bosanski"
+ },
+ {
+  "code": "si",
+  "name": "සිංහල"
+ },
+ {
+  "code": "hi",
+  "name": "हिन्दी"
+ },
+ {
+  "code": "zh",
+  "name": "中文"
+ },
+ {
+  "code": "fa",
+  "name": "فارسی"
+ },
+ {
+  "code": "vi",
+  "name": "Tiếng Việt"
+ },
+ {
+  "code": "tl",
+  "name": "Tagalog"
+ },
+ {
+  "code": "ku",
+  "name": "Kurdî"
+ },
+ {
+  "code": "ha",
+  "name": "Hausa"
+ },
+ {
+  "code": "pt",
+  "name": "Português"
+ },
+ {
+  "code": "ml",
+  "name": "മലയാളം"
+ },
+ {
+  "code": "te",
+  "name": "తెలుగు"
+ },
+ {
+  "code": "sw",
+  "name": "Kiswahili"
+ },
+ {
+  "code": "ta",
+  "name": "தமிழ்"
+ },
+ {
+  "code": "my",
+  "name": "မြန်မာ"
+ },
+ {
+  "code": "th",
+  "name": "ไทย"
+ },
+ {
+  "code": "de",
+  "name": "Deutsch"
+ },
+ {
+  "code": "ja",
+  "name": "日本語"
+ },
+ {
+  "code": "ps",
+  "name": "پښتو"
+ },
+ {
+  "code": "as",
+  "name": "অসমীয়া"
+ },
+ {
+  "code": "sq",
+  "name": "Shqip"
+ },
+ {
+  "code": "sv",
+  "name": "Svenska"
+ },
+ {
+  "code": "am",
+  "name": "አማርኛ"
+ },
+ {
+  "code": "nl",
+  "name": "Nederlands"
+ },
+ {
+  "code": "gu",
+  "name": "ગુજરાતી"
+ },
+ {
+  "code": "ky",
+  "name": "Кыргызча"
+ },
+ {
+  "code": "ne",
+  "name": "नेपाली"
+ },
+ {
+  "code": "lt",
+  "name": "Lietuvių"
+ },
+ {
+  "code": "prs",
+  "name": "دری"
+ },
+ {
+  "code": "sr",
+  "name": "Српски"
+ },
+ {
+  "code": "tg",
+  "name": "тоҷикӣ"
+ },
+ {
+  "code": "rw",
+  "name": "Kinyarwanda"
+ },
+ {
+  "code": "ro",
+  "name": "Română"
+ },
+ {
+  "code": "hu",
+  "name": "Magyar"
+ },
+ {
+  "code": "cs",
+  "name": "Čeština"
+ },
+ {
+  "code": "mos",
+  "name": "Moore"
+ },
+ {
+  "code": "mg",
+  "name": "Malagasy"
+ },
+ {
+  "code": "om",
+  "name": "Oromoo"
+ },
+ {
+  "code": "kn",
+  "name": "ಕನ್ನಡ"
+ },
+ {
+  "code": "wo",
+  "name": "Wolof"
+ },
+ {
+  "code": "az",
+  "name": "Azərbaycan"
+ },
+ {
+  "code": "uz",
+  "name": "O‘zbek"
+ },
+ {
+  "code": "uk",
+  "name": "Українська"
+ },
+ {
+  "code": "ka",
+  "name": "ქართული"
+ },
+ {
+  "code": "mk",
+  "name": "Македонски"
+ },
+ {
+  "code": "km",
+  "name": "ភាសាខ្មែរ"
+ },
+ {
+  "code": "bm",
+  "name": "Bambara"
+ },
+ {
+  "code": "pa",
+  "name": "ਪੰਜਾਬੀ"
+ },
+ {
+  "code": "mr",
+  "name": "मराठी"
+ },
+ {
+  "code": "kmr",
+  "name": "Kurmancî"
+ }
+]

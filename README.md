@@ -1,0 +1,46 @@
+# Daily Hadith
+
+A Chrome extension that shows one authentic hadith a day, on every new tab and in
+the toolbar popup. 60 languages, each with the original Arabic a click away. It
+works offline, asks for no permissions and collects nothing.
+
+Built with WXT, React, Tailwind and shadcn/ui.
+
+```sh
+pnpm install
+pnpm dev        # then load .output/chrome-mv3-dev at chrome://extensions
+pnpm build      # output in .output/chrome-mv3
+pnpm compile    # type-check
+```
+
+## Hadith text
+
+The Arabic text and every translation come from [HadeethEnc.com](https://hadeethenc.com),
+unmodified, and each card links to its source page. All of them are from Sahih
+al-Bukhari or Sahih Muslim. The text is bundled in `data/hadiths`, one file per
+language.
+
+To change the selection, edit the ids in `scripts/fetch-hadiths.mjs` and run
+`pnpm fetch-hadiths`. It keeps only languages that have every chosen hadith. Run it
+now and then to pick up corrections made by HadeethEnc.
+
+## Backgrounds
+
+- **Gradient:** `lib/gradient.ts` turns any whole number into colours and a shape, and `components/GradientBackground.tsx` draws it with WebGL. The day number is the default seed. The ready-made ones in the picker are seeds listed in `lib/background.ts`, with pictures in `public/gradients`; redo the pictures if the drawing code changes.
+- **Nature:** photos in `public/scenes`, listed with photographer, link and darkening amount in `data/scenes.json`. They come from Unsplash under the [Unsplash License](https://unsplash.com/license).
+
+The logo source is `design/logo.svg`.
+
+## Development copy
+
+`pnpm build:dev` writes `.output/chrome-mv3-dev`, named "Dev: Daily Hadith". `pnpm dev` uses the same folder with live reload.
+
+The card shows in the toolbar popup (`entrypoints/popup`) and on every new tab (`entrypoints/newtab`).
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). These parts are not, and keep their own terms:
+
+- Hadith text in `data/hadiths`: [HadeethEnc.com terms](https://hadeethenc.com/en/api-docs). Credit them, don't alter the text, and keep it free to read.
+- Photos in `public/scenes`: [Unsplash License](https://unsplash.com/license).
+- Fonts, installed from npm: SIL Open Font License.
