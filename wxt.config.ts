@@ -9,9 +9,9 @@ export default defineConfig({
     name: mode === "development" ? "Dev: Daily Hadith" : "Daily Hadith: New Tab",
     // Chrome, Edge and Brave show the small manifest icons on the new tab, so those are
     // a plain tab. The toolbar button keeps the logo. Firefox takes the tab icon from the page.
+    action: { default_title: "Daily Hadith", default_icon: { 16: "icon/16.png", 32: "icon/32.png" } },
     ...(browser !== "firefox" && {
       icons: { 16: "tab/16.png", 32: "tab/32.png", 48: "icon/48.png", 96: "icon/96.png", 128: "icon/128.png" },
-      action: { default_icon: { 16: "icon/16.png", 32: "icon/32.png" } },
     }),
     // Site icons for the shortcuts. Firefox has no such permission.
     permissions: browser === "firefox" ? [] : ["favicon"],

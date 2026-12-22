@@ -51,12 +51,12 @@ await page.goto("chrome://extensions");
 const id = await page.evaluate(() => chrome.developerPrivate.getExtensionsInfo().then(([extension]) => extension.id));
 
 /** The page as it looks with these settings, on the day that shows hadith number `hadith`. */
-async function capture({ file = "newtab", width = 1120, height = 640, hadith, language = "en", background, act }) {
+async function capture({ width = 1120, height = 640, hadith, language = "en", background, act }) {
   await page.setViewportSize({ width, height });
   const start = Date.UTC(2026, 0, 1, 12);
   const day = Math.floor(start / 86_400_000);
   await page.clock.setFixedTime(start + ((((hadith - day) % 44) + 44) % 44) * 86_400_000);
-  await page.goto(`chrome-extension://${id}/${file}.html`);
+  await page.goto(`chrome-extension://${id}/newtab.html`);
   await page.evaluate((settings) => {
     for (const [key, value] of Object.entries(settings)) localStorage.setItem(key, JSON.stringify(value));
   }, { language: { code: language }, background, shortcuts: { items: shortcuts } });
@@ -70,7 +70,7 @@ async function capture({ file = "newtab", width = 1120, height = 640, hadith, la
 
 const gradient = (seed) => ({ kind: "gradient", seed });
 const nature = (scene) => ({ kind: "nature", scene });
-const popup = { file: "popup", width: 380, height: 580 };
+const narrow = { width: 520, height: 800, hadith: 4 };
 
 const shots = {
   day: await capture({ hadith: 4, background: gradient(32) }),
@@ -92,9 +92,9 @@ const shots = {
     },
   }),
   languages: [
-    await capture({ ...popup, hadith: 4, language: "ar", background: { kind: "solid", color: "oklch(0.36 0.075 165)" } }),
-    await capture({ ...popup, hadith: 4, language: "bn", background: gradient(19) }),
-    await capture({ ...popup, hadith: 4, language: "tr", background: nature("violet-dunes") }),
+    await capture({ ...narrow, language: "ar", background: { kind: "solid", color: "oklch(0.36 0.075 165)" } }),
+    await capture({ ...narrow, language: "bn", background: gradient(19) }),
+    await capture({ ...narrow, language: "tr", background: nature("violet-dunes") }),
   ],
 };
 
@@ -109,8 +109,8 @@ h1 { padding-top: 42px; text-align: center; font-size: 46px; line-height: 1.1; f
 .tab { width: 210px; height: 33px; padding: 0 14px; display: flex; align-items: center; gap: 10px; border-radius: 10px 10px 0 0; background: #3c4043; font: 13px system-ui, sans-serif; }
 .tab img { width: 16px; }
 .window > img { display: block; width: 1120px; }
-.popups { position: absolute; inset: 132px 60px auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-.popups img { width: 100%; border-radius: 14px; box-shadow: 0 18px 50px rgb(0 0 0 / .4); }
+.narrow { position: absolute; inset: 132px 60px auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.narrow img { width: 100%; border-radius: 14px; box-shadow: 0 18px 50px rgb(0 0 0 / .4); }
 .promo { display: flex; align-items: center; justify-content: center; height: 100%; }
 .promo .logo { border-radius: 22%; }
 .promo b { font-weight: 500; letter-spacing: -0.02em; line-height: 1; display: block; }`;
@@ -123,7 +123,7 @@ const images = {
   "screenshot-2": [
     1280,
     800,
-    `<h1>Read it in 60 languages</h1><div class="popups">${shots.languages.map((s) => `<img src="${s}">`).join("")}</div>`,
+    `<h1>Read it in 60 languages</h1><div class="narrow">${shots.languages.map((s) => `<img src="${s}">`).join("")}</div>`,
   ],
   "screenshot-3": [1280, 800, framed("Photos that change every day", shots.nature)],
   "screenshot-4": [1280, 800, framed("Gradients, colours or nature", shots.picker)],

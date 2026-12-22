@@ -9,8 +9,7 @@ export function loadSettings<T extends object>(key: string, defaults: T): T {
 }
 
 /**
- * Settings kept in localStorage, which the popup and new tab share without any
- * permission. `defaults` must be a constant.
+ * Settings kept in localStorage, which open tabs share without any permission. `defaults` must be a constant.
  */
 export function useSettings<T extends object>(key: string, defaults: T) {
   const [settings, setSettings] = useState(() => loadSettings(key, defaults));

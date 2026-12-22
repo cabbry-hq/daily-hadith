@@ -1,8 +1,7 @@
 # Daily Hadith
 
-A browser extension that shows one authentic hadith a day, on every new tab and in
-the toolbar popup. 60 languages. It
-works offline and collects nothing. The new tab page also holds your own website shortcuts.
+A browser extension that shows one authentic hadith a day, on every new tab, in
+60 languages. It works offline and collects nothing. The new tab page also holds your own website shortcuts.
 
 Built with WXT, React, Tailwind and shadcn/ui.
 
@@ -41,7 +40,7 @@ The new tab is titled "New Tab" and has a plain icon (`design/tab-icon.svg`, `pu
 
 `pnpm build:dev` writes `.output/chrome-mv3-dev`, named "Dev: Daily Hadith". `pnpm dev` uses the same folder with live reload.
 
-The card shows in the toolbar popup (`entrypoints/popup`) and on every new tab (`entrypoints/newtab`).
+The page is `entrypoints/newtab`. The toolbar button only opens a new tab (`entrypoints/background.ts`).
 
 ## Releases
 

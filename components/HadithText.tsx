@@ -2,13 +2,13 @@ import { useLayoutEffect, useRef } from "react";
 import { fontFor, splitQuote, type Language } from "@/lib/hadith";
 import { cn } from "@/lib/utils";
 
-type Props = { text: string; language: Language; full: boolean };
+type Props = { text: string; language: Language };
 
 /**
  * Picks the text size, whatever the language: large, but shrinking for long text so
  * that it keeps some space around it. Below a comfortable size, it only has to fit.
  */
-export function HadithText({ text, language, full }: Props) {
+export function HadithText({ text, language }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const { narration, quote } = splitQuote(text);
@@ -17,11 +17,10 @@ export function HadithText({ text, language, full }: Props) {
     const outer = box.current!;
     const inner = content.current!;
     function fit() {
-      const comfortable = full ? 21 : 16;
-      let size = full ? 38 : 23;
+      let size = 38;
       do {
         inner.style.fontSize = `${size}px`;
-      } while (inner.offsetHeight > outer.clientHeight * (size > comfortable ? 0.7 : 1) && --size >= 13);
+      } while (inner.offsetHeight > outer.clientHeight * (size > 21 ? 0.7 : 1) && --size >= 13);
     }
     fit();
     const observer = new ResizeObserver(fit);
@@ -32,7 +31,7 @@ export function HadithText({ text, language, full }: Props) {
       observer.disconnect();
       document.fonts.removeEventListener("loadingdone", fit);
     };
-  }, [text, language, full]);
+  }, [text, language]);
 
   return (
     <div

@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Background } from "@/components/Background";
 import { BackgroundPicker } from "@/components/BackgroundPicker";
@@ -24,7 +24,7 @@ function useToday() {
   return today;
 }
 
-export function HadithCard({ full = false }: { full?: boolean }) {
+export function HadithCard() {
   const today = useToday();
   const [offset, setOffset] = useState(0);
   const [background, setBackground] = useBackgroundSettings();
@@ -54,7 +54,7 @@ export function HadithCard({ full = false }: { full?: boolean }) {
         <Background settings={background} day={day} />
       </div>
 
-      <header className={cn("flex items-start justify-between gap-3 pt-3 pr-3 pl-6", full && "pt-5 pr-5 pl-8")}>
+      <header className="flex items-start justify-between gap-3 pt-5 pr-5 pl-8">
         <div className="flex min-w-0 items-start gap-2">
           {hadith && (
             <a
@@ -88,28 +88,19 @@ export function HadithCard({ full = false }: { full?: boolean }) {
         <div className="flex shrink-0">
           <LanguagePicker code={code} onChange={setLanguage} className={control} />
           <BackgroundPicker settings={background} update={setBackground} day={day} className={control} />
-          {!full && (
-            <Button asChild variant="ghost" size="icon" className={control}>
-              <a href="/newtab.html" target="_blank" rel="noreferrer" aria-label="Open full page">
-                <Maximize2 />
-              </a>
-            </Button>
-          )}
         </div>
       </header>
 
       <section
         aria-live="polite"
-        className={cn("min-h-0 flex-1 px-6 pt-2 pb-6", full && "mx-auto w-full max-w-3xl px-8 py-6")}
+        className="mx-auto min-h-0 w-full max-w-3xl flex-1 px-8 py-6"
       >
-        {hadith && <HadithText key={day} text={hadith.text} language={language} full={full} />}
+        {hadith && <HadithText key={day} text={hadith.text} language={language} />}
       </section>
 
-      {full && (
-        <footer className="px-5 pb-5">
-          <Shortcuts />
-        </footer>
-      )}
+      <footer className="px-5 pb-5">
+        <Shortcuts />
+      </footer>
     </main>
   );
 }

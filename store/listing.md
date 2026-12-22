@@ -22,7 +22,6 @@ The hadith
 • A new hadith every day, with arrows to read the ones before and after
 • 60 languages, including Arabic, English, Bangla, Urdu, Turkish, Indonesian and French
 • Every hadith names its source and links to its page on HadeethEnc.com
-• Also in the toolbar popup
 
 The page
 • Backgrounds: gradients, solid colours or nature photos, new every day or one you choose
@@ -39,7 +38,7 @@ The hadith text and translations are from HadeethEnc.com, unmodified. This exten
 
 ## Privacy practices
 
-- **Single purpose**: `Replaces the new tab page with a daily hadith, shown with a background and website shortcuts the user chooses. The same hadith is in the toolbar popup.`
+- **Single purpose**: `Replaces the new tab page with a daily hadith, shown with a background and website shortcuts the user chooses.`
 - **`favicon`**: `Shows the icons Chrome has already saved for the websites the user adds as shortcuts on the new tab page.`
 - **Remote code**: no
 - **Data usage**: nothing ticked, and all three certifications
