@@ -43,6 +43,10 @@ The new tab is titled "New Tab" and has a plain icon (`design/tab-icon.svg`, `pu
 
 The card shows in the toolbar popup (`entrypoints/popup`) and on every new tab (`entrypoints/newtab`).
 
+## Releases
+
+Raising `version` in `package.json` on `main` ships it: `.github/workflows/release.yml` type-checks, zips and sends it to the Chrome Web Store, then tags `v<version>`. Firefox Add-ons is built in and turned on with the repository variable `FIREFOX_RELEASE`. The listing text is in `store/listing.md`, and `store/capture.mjs` makes its images from the real extension.
+
 ## Permissions
 
 Only `favicon`, in Chromium browsers: it lets the shortcuts show the site icons the browser has already saved. Firefox has no such permission, so shortcuts show a letter there.

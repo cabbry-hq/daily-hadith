@@ -4,7 +4,10 @@ import { cn } from "@/lib/utils";
 
 type Props = { text: string; language: Language; full: boolean };
 
-/** Picks the largest text size that fits, whatever the language. */
+/**
+ * Picks the text size, whatever the language: large, but shrinking for long text so
+ * that it keeps some space around it. Below a comfortable size, it only has to fit.
+ */
 export function HadithText({ text, language, full }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
@@ -14,10 +17,11 @@ export function HadithText({ text, language, full }: Props) {
     const outer = box.current!;
     const inner = content.current!;
     function fit() {
+      const comfortable = full ? 21 : 16;
       let size = full ? 38 : 23;
       do {
         inner.style.fontSize = `${size}px`;
-      } while (inner.offsetHeight > outer.clientHeight && --size >= 13);
+      } while (inner.offsetHeight > outer.clientHeight * (size > comfortable ? 0.7 : 1) && --size >= 13);
     }
     fit();
     const observer = new ResizeObserver(fit);
