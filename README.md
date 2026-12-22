@@ -35,7 +35,7 @@ now and then to pick up corrections made by HadeethEnc.
 
 The logo is the word حديث ("hadith") in an illuminated medallion: `design/logo.svg`, and `design/logo-small.svg` for the 16 and 32 px icons. The lettering comes from the Amiri font (SIL Open Font License).
 
-The new tab is titled "New Tab" and, in Chromium browsers, has a plain icon (`design/tab-icon.svg`, `public/tab`). It is set as the small manifest icon because the browser shows that one while the page loads; a `<link rel="icon">` would flicker.
+The new tab is titled "New Tab" and has a plain icon (`design/tab-icon.svg`, `public/tab`). Chromium browsers show the small manifest icon while the page loads, so it is set there too: a different icon in the page would flicker.
 
 ## Development copy
 

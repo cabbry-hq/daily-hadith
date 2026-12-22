@@ -8,7 +8,7 @@ export default defineConfig({
   manifest: ({ mode, browser }) => ({
     name: mode === "development" ? "Dev: Daily Hadith" : "Daily Hadith",
     // Chrome, Edge and Brave show the small manifest icons on the new tab, so those are
-    // a plain tab. The toolbar button keeps the logo. Firefox shows no icon there.
+    // a plain tab. The toolbar button keeps the logo. Firefox takes the tab icon from the page.
     ...(browser !== "firefox" && {
       icons: { 16: "tab/16.png", 32: "tab/32.png", 48: "icon/48.png", 96: "icon/96.png", 128: "icon/128.png" },
       action: { default_icon: { 16: "icon/16.png", 32: "icon/32.png" } },
