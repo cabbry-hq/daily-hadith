@@ -1,6 +1,6 @@
 # Daily Hadith
 
-A Chrome extension that shows one authentic hadith a day, on every new tab and in
+A browser extension that shows one authentic hadith a day, on every new tab and in
 the toolbar popup. 60 languages. It
 works offline and collects nothing. The new tab page also holds your own website shortcuts.
 
@@ -10,8 +10,11 @@ Built with WXT, React, Tailwind and shadcn/ui.
 pnpm install
 pnpm dev        # then load .output/chrome-mv3-dev at chrome://extensions
 pnpm build      # output in .output/chrome-mv3
+pnpm build:firefox
 pnpm compile    # type-check
 ```
+
+The Chrome build is also the one for Edge, Brave and other Chromium browsers.
 
 ## Hadith text
 
@@ -32,7 +35,7 @@ now and then to pick up corrections made by HadeethEnc.
 
 The logo is the word حديث ("hadith") in an illuminated medallion: `design/logo.svg`, and `design/logo-small.svg` for the 16 and 32 px icons. The lettering comes from the Amiri font (SIL Open Font License).
 
-In Chrome, the new tab keeps the title "New Tab" and a plain icon (`design/tab-icon.svg`, `public/tab`). It is set as the small manifest icon because Chrome shows that one while the page loads; a `<link rel="icon">` would flicker.
+The new tab is titled "New Tab" and, in Chromium browsers, has a plain icon (`design/tab-icon.svg`, `public/tab`). It is set as the small manifest icon because the browser shows that one while the page loads; a `<link rel="icon">` would flicker.
 
 ## Development copy
 
@@ -42,7 +45,7 @@ The card shows in the toolbar popup (`entrypoints/popup`) and on every new tab (
 
 ## Permissions
 
-Only `favicon`, in Chrome: it lets the shortcuts show the site icons Chrome has already saved. Firefox has no such permission, so shortcuts show a letter there.
+Only `favicon`, in Chromium browsers: it lets the shortcuts show the site icons the browser has already saved. Firefox has no such permission, so shortcuts show a letter there.
 
 ## Licence
 
