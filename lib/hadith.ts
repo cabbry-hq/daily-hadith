@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import arabicTexts from "@/data/hadiths/ar.json";
 import languages from "@/data/languages.json";
 
-export type Hadith = (typeof arabicTexts)[number];
+export type Hadith = { id: number; text: string; source: string };
 export type Language = { code: string; name: string; tag: string; dir: "ltr" | "rtl" };
 
 /** Where HadeethEnc's code differs from the standard one browsers know. */
@@ -16,7 +15,6 @@ export const LANGUAGES: Language[] = languages.map(({ code, name }) => ({
 }));
 
 export const languageFor = (code: string) => LANGUAGES.find((l) => l.code === code);
-export const ARABIC = languageFor("ar")!;
 
 export const fontFor = ({ dir, tag }: Language) =>
   dir === "rtl" ? "font-arabic" : tag === "bn" ? "font-bangla" : "font-serif";
@@ -29,20 +27,31 @@ export function dayNumber(date: Date): number {
 }
 
 /** Every language file lists the same hadiths in the same order. */
-export function indexForDay(day: number): number {
-  const n = arabicTexts.length;
-  return ((day % n) + n) % n;
+export function hadithForDay(hadiths: Hadith[], day: number): Hadith {
+  const n = hadiths.length;
+  return hadiths[((day % n) + n) % n]!;
 }
 
 const files = import.meta.glob<Hadith[]>("../data/hadiths/*.json", { import: "default" });
+type Loaded = { language: Language; hadiths: Hadith[] };
+const cache = new Map<string, Loaded>();
+
+export async function loadHadiths(code: string): Promise<Loaded> {
+  const loaded = cache.get(code) ?? {
+    language: languageFor(code)!,
+    hadiths: await files[`../data/hadiths/${code}.json`]!(),
+  };
+  cache.set(code, loaded);
+  return loaded;
+}
 
 /** Only the chosen language is loaded. The previous one stays until the new one is ready. */
 export function useHadiths(code: string) {
-  const [loaded, setLoaded] = useState<{ language: Language; hadiths: Hadith[] }>();
+  const [loaded, setLoaded] = useState(() => cache.get(code));
   useEffect(() => {
     let current = true;
-    void files[`../data/hadiths/${code}.json`]!().then((hadiths) => {
-      if (current) setLoaded({ language: languageFor(code)!, hadiths });
+    void loadHadiths(code).then((next) => {
+      if (current) setLoaded(next);
     });
     return () => {
       current = false;
@@ -50,8 +59,6 @@ export function useHadiths(code: string) {
   }, [code]);
   return loaded;
 }
-
-export { arabicTexts };
 
 export const sourceUrl = (h: Hadith, language: Language) =>
   `https://hadeethenc.com/${language.code}/browse/hadith/${h.id}`;

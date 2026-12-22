@@ -1,10 +1,5 @@
 import "@/components/global.css";
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
 import { HadithCard } from "@/components/HadithCard";
+import { start } from "@/lib/start";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <HadithCard />
-  </StrictMode>,
-);
+start(<HadithCard />);

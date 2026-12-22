@@ -1,5 +1,5 @@
 import { languageFor, LANGUAGES } from "@/lib/hadith";
-import { useSettings } from "@/lib/storage";
+import { loadSettings, useSettings } from "@/lib/storage";
 
 /** The first browser language we have, so a Bangla browser starts in Bangla. */
 function preferred(): string {
@@ -14,8 +14,13 @@ function preferred(): string {
 
 const DEFAULTS = { code: preferred() };
 
+const known = (code: string) => (languageFor(code) ? code : "en");
+
+/** The language chosen before, for loading its text ahead of the first render. */
+export const savedLanguage = () => known(loadSettings("language", DEFAULTS).code);
+
 export function useLanguage() {
   const [{ code }, update] = useSettings("language", DEFAULTS);
   const setLanguage = (next: string) => update({ code: next });
-  return [languageFor(code) ? code : "en", setLanguage] as const;
+  return [known(code), setLanguage] as const;
 }

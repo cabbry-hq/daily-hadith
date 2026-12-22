@@ -2,10 +2,10 @@ import { useLayoutEffect, useRef } from "react";
 import { fontFor, splitQuote, type Language } from "@/lib/hadith";
 import { cn } from "@/lib/utils";
 
-type Props = { text: string; language: Language; hidden: boolean; back?: boolean; full: boolean };
+type Props = { text: string; language: Language; full: boolean };
 
-/** One side of the card. Picks the largest text size that fits, whatever the language. */
-export function HadithText({ text, language, hidden, back, full }: Props) {
+/** Picks the largest text size that fits, whatever the language. */
+export function HadithText({ text, language, full }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const { narration, quote } = splitQuote(text);
@@ -33,12 +33,7 @@ export function HadithText({ text, language, hidden, back, full }: Props) {
   return (
     <div
       ref={box}
-      inert={hidden}
-      className={cn(
-        "col-start-1 row-start-1 flex min-h-0 flex-col justify-center-safe overflow-y-auto backface-hidden transition-[visibility] duration-500 motion-reduce:transition-none",
-        back && "rotate-y-180",
-        hidden && "invisible",
-      )}
+      className="flex h-full flex-col justify-center-safe overflow-y-auto"
     >
       <div
         ref={content}

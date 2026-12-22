@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="gF" x2="0" y2="1"><stop stop-color="#0f6b57"/><stop offset="1" stop-color="#0a4a40"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="url(#gF)"/><path fill="#fff6e0" d="M59 24V110C51 102 40 98 26 98V66C26 46 44 40 59 24Z M69 24V110C77 102 88 98 102 98V66C102 46 84 40 69 24Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- A D, for Daily, with the sun rising over water inside it. -->
+  <defs>
+    <mask id="wave"><path fill="#fff" d="M0 0h128v128H0z"/><path fill="none" stroke="#000" stroke-width="8" d="M-35 75q9 -9 18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0"/></mask>
+    <clipPath id="d"><path d="M23 20h43a44 44 0 0 1 0 88h-43z"/></clipPath>
+    <clipPath id="sky"><path d="M-35 75q9 -9 18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0V0H-35z"/></clipPath>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="#f8f5ee"/>
+  <g mask="url(#wave)" clip-path="url(#d)">
+    <path fill="#191919" d="M0 0h128v128H0z"/>
+    <circle cx="64" cy="67" r="25" fill="#ff7a2f" clip-path="url(#sky)"/>
+  </g>
+</svg>

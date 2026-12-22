@@ -1,7 +1,7 @@
 # Daily Hadith
 
 A Chrome extension that shows one authentic hadith a day, on every new tab and in
-the toolbar popup. 60 languages, each with the original Arabic a click away. It
+the toolbar popup. 60 languages. It
 works offline, asks for no permissions and collects nothing.
 
 Built with WXT, React, Tailwind and shadcn/ui.
@@ -26,10 +26,10 @@ now and then to pick up corrections made by HadeethEnc.
 
 ## Backgrounds
 
-- **Gradient:** `lib/gradient.ts` turns any whole number into colours and a shape, and `components/GradientBackground.tsx` draws it with WebGL. The day number is the default seed. The ready-made ones in the picker are seeds listed in `lib/background.ts`, with pictures in `public/gradients`; redo the pictures if the drawing code changes.
+- **Gradient:** `lib/gradient.ts` turns any whole number into colours and a shape, and `components/GradientBackground.tsx` draws it once on a tiny canvas that the browser stretches, with grain from `public/grain.png` on top. The day number is the default seed. The ready-made ones in the picker are seeds listed in `lib/background.ts`, with pictures in `public/gradients`; redo the pictures if the drawing code changes.
 - **Nature:** photos in `public/scenes`, listed with photographer, link and darkening amount in `data/scenes.json`. They come from Unsplash under the [Unsplash License](https://unsplash.com/license).
 
-The logo source is `design/logo.svg`.
+The logo source is `design/logo.svg`; `design/logo-small.svg` has bigger parts for the 16 and 32 px icons.
 
 ## Development copy
 

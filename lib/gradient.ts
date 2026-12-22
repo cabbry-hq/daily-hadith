@@ -68,3 +68,55 @@ export function gradientFor(seed: number): Gradient {
 
 export const css = ([r, g, b]: Rgb) =>
   `rgb(${[r, g, b].map((v) => Math.round(Math.min(1, Math.max(0, v)) * 255)).join(" ")})`;
+
+const smoothstep = (from: number, to: number, v: number) => {
+  const t = Math.min(1, Math.max(0, (v - from) / (to - from)));
+  return t * t * (3 - 2 * t);
+};
+
+const RAMP_SIZE = 1024;
+const RAMP_MIN = -0.6;
+const RAMP_MAX = 1.5;
+
+/** Every colour the gradient passes through, worked out once so each pixel only looks one up. */
+function rampFor({ colors }: Gradient): Uint32Array {
+  // Colours are blended as light, not as screen values, which keeps the blends clean.
+  const light = colors.map((rgb) => rgb.map((v) => Math.max(0, v) ** 2.2));
+  const bytes = new Uint8ClampedArray(RAMP_SIZE * 4).fill(255);
+  for (let i = 0; i < RAMP_SIZE; i++) {
+    const level = RAMP_MIN + ((RAMP_MAX - RAMP_MIN) * i) / (RAMP_SIZE - 1);
+    const steps = [smoothstep(0.12, 0.48, level), smoothstep(0.42, 0.78, level), smoothstep(0.74, 1.1, level)];
+    for (let k = 0; k < 3; k++) {
+      const v = steps.reduce((from, step, n) => from + (light[n + 1]![k]! - from) * step, light[0]![k]!);
+      bytes[i * 4 + k] = 255 * v ** (1 / 2.2);
+    }
+  }
+  return new Uint32Array(bytes.buffer);
+}
+
+/** Paints the gradient over the whole image. */
+export function drawGradient(image: ImageData, gradient: Gradient) {
+  const { width, height } = image;
+  const pixels = new Uint32Array(image.data.buffer);
+  const ramp = rampFor(gradient);
+  const [phase, archWidth, tilt, swirl] = gradient.shape;
+  // Wide screens show more waves instead of stretching one.
+  const aspect = Math.min(1.9, Math.max(0.65, width / height));
+  const scale = (RAMP_SIZE - 1) / (RAMP_MAX - RAMP_MIN);
+
+  for (let row = 0, i = 0; row < height; row++) {
+    const y = 1 - (row + 0.5) / height;
+    const bend = swirl * Math.sin(y * 3.1 + phase * 0.9);
+    for (let col = 0; col < width; col++, i++) {
+      // Bend the plane, then bend it again, so bands curl like liquid.
+      let qx = ((col + 0.5) / width - 0.5) * aspect + bend;
+      const qy = y + swirl * 0.55 * Math.sin(qx * 3.7 - phase * 0.7);
+      qx += swirl * 0.5 * Math.sin(qy * 5.3 + phase * 0.5 + 1.7);
+
+      // Overlapping arches rise from the bottom edge.
+      const arch = 0.5 + 0.5 * Math.cos((qx * 4.4) / archWidth + phase * 2);
+      const level = 1.18 - qy * 1.12 + tilt * qx - 0.42 * (1 - arch);
+      pixels[i] = ramp[Math.min(RAMP_SIZE - 1, Math.max(0, Math.round((level - RAMP_MIN) * scale)))]!;
+    }
+  }
+}

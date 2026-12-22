@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- A D, for Daily, with the sun rising over water inside it. -->
+  <defs>
+    <mask id="wave"><path fill="#fff" d="M0 0h128v128H0z"/><path fill="none" stroke="#000" stroke-width="11" d="M-35 75q9 -9 18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0"/></mask>
+    <clipPath id="d"><path d="M14 12h50a52 52 0 0 1 0 104h-50z"/></clipPath>
+    <clipPath id="sky"><path d="M-35 75q9 -9 18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0V0H-35z"/></clipPath>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="#f8f5ee"/>
+  <g mask="url(#wave)" clip-path="url(#d)">
+    <path fill="#191919" d="M0 0h128v128H0z"/>
+    <circle cx="64" cy="66" r="31" fill="#ff7a2f" clip-path="url(#sky)"/>
+  </g>
+</svg>
