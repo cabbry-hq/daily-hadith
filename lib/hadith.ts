@@ -63,21 +63,6 @@ export function useHadiths(code: string) {
 export const sourceUrl = (h: Hadith, language: Language) =>
   `https://hadeethenc.com/${language.code}/browse/hadith/${h.id}`;
 
-/** "Today" and the card's date, in the reader's language where the browser knows it. */
-export function dayLabels(day: number, language: Language) {
-  const locales = [language.tag, "en"];
-  return {
-    today: new Intl.RelativeTimeFormat(locales, { numeric: "auto" }).format(0, "day"),
-    date: new Intl.DateTimeFormat(locales, {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      calendar: "gregory",
-      timeZone: "UTC",
-    }).format(day * 86_400_000),
-  };
-}
-
 const Q = `"“”„«»「」『』`;
 const NARRATION = new RegExp(`^([^${Q}]+)([${Q}][^${Q}]+[${Q}][.。۔।]?)$`);
 

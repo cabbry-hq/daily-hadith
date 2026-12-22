@@ -2,7 +2,7 @@
 
 A Chrome extension that shows one authentic hadith a day, on every new tab and in
 the toolbar popup. 60 languages. It
-works offline, asks for no permissions and collects nothing.
+works offline and collects nothing. The new tab page also holds your own website shortcuts.
 
 Built with WXT, React, Tailwind and shadcn/ui.
 
@@ -29,13 +29,17 @@ now and then to pick up corrections made by HadeethEnc.
 - **Gradient:** `lib/gradient.ts` turns any whole number into colours and a shape, and `components/GradientBackground.tsx` draws it once on a tiny canvas that the browser stretches, with grain from `public/grain.png` on top. The day number is the default seed. The ready-made ones in the picker are seeds listed in `lib/background.ts`, with pictures in `public/gradients`; redo the pictures if the drawing code changes.
 - **Nature:** photos in `public/scenes`, listed with photographer, link and darkening amount in `data/scenes.json`. They come from Unsplash under the [Unsplash License](https://unsplash.com/license).
 
-The logo source is `design/logo.svg`; `design/logo-small.svg` has bigger parts for the 16 and 32 px icons.
+The logo is the word حديث ("hadith") in an illuminated medallion: `design/logo.svg`, and `design/logo-small.svg` for the 16 and 32 px icons. The lettering comes from the Amiri font (SIL Open Font License).
 
 ## Development copy
 
 `pnpm build:dev` writes `.output/chrome-mv3-dev`, named "Dev: Daily Hadith". `pnpm dev` uses the same folder with live reload.
 
 The card shows in the toolbar popup (`entrypoints/popup`) and on every new tab (`entrypoints/newtab`).
+
+## Permissions
+
+Only `favicon`, in Chrome: it lets the shortcuts show the site icons Chrome has already saved. Firefox has no such permission, so shortcuts show a letter there.
 
 ## Licence
 
