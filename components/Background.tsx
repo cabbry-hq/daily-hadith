@@ -22,6 +22,7 @@ export function Background({ settings, day }: { settings: BackgroundSettings; da
       {/* Each photo is darkened only as much as white text on it needs. */}
       <div className="absolute inset-0 bg-black" style={{ opacity: scene.dim }} />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-black/55 to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-28 bg-linear-to-b from-black/40 to-transparent" />
     </div>
   );
 }

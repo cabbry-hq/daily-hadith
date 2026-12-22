@@ -54,32 +54,14 @@ export function HadithCard({ full = false }: { full?: boolean }) {
         <Background settings={background} day={day} />
       </div>
 
-      <section
-        aria-live="polite"
-        className={cn("min-h-0 flex-1 px-6 pt-5 pb-2", full && "mx-auto w-full max-w-3xl px-8 pt-10 pb-6")}
-      >
-        {hadith && <HadithText key={day} text={hadith.text} language={language} full={full} />}
-      </section>
-
-      <footer
-        className={cn(
-          "grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-3 px-3 pb-3",
-          full && "gap-y-4 px-5 pb-5 lg:grid-cols-[minmax(0,1fr)_27rem_minmax(0,1fr)]",
-        )}
-      >
-        <div className="flex min-h-9 items-center">
-          <Button variant="ghost" size="icon" className={control} aria-label="Previous hadith" onClick={() => move(-1)}>
-            <ChevronLeft />
-          </Button>
-          <Button variant="ghost" size="icon" className={control} aria-label="Next hadith" onClick={() => move(1)}>
-            <ChevronRight />
-          </Button>
+      <header className={cn("flex items-center justify-between gap-3 pt-3 pr-3 pl-6", full && "pt-5 pr-5 pl-8")}>
+        <div className="flex min-w-0 items-center gap-2">
           {hadith && (
             <a
               href={sourceUrl(hadith, language)}
               target="_blank"
               rel="noreferrer"
-              className="ml-2 min-w-0 rounded-sm text-sm leading-snug underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white/70"
+              className="min-w-0 rounded-sm text-sm leading-snug underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white/70"
             >
               <bdi lang={language.tag} className={cn("line-clamp-2", language.dir === "rtl" && "font-arabic text-base leading-relaxed")}>
                 {hadith.source}
@@ -87,15 +69,16 @@ export function HadithCard({ full = false }: { full?: boolean }) {
               <span className="block text-white/95">HadeethEnc.com</span>
             </a>
           )}
-        </div>
-
-        {full && (
-          <div className="order-first col-span-full lg:order-none lg:col-span-1">
-            <Shortcuts />
+          <div className="flex shrink-0">
+            <Button variant="ghost" size="icon" className={control} aria-label="Previous hadith" onClick={() => move(-1)}>
+              <ChevronLeft />
+            </Button>
+            <Button variant="ghost" size="icon" className={control} aria-label="Next hadith" onClick={() => move(1)}>
+              <ChevronRight />
+            </Button>
           </div>
-        )}
-
-        <div className="flex justify-end">
+        </div>
+        <div className="flex shrink-0">
           <LanguagePicker code={code} onChange={setLanguage} className={control} />
           <BackgroundPicker settings={background} update={setBackground} day={day} className={control} />
           {!full && (
@@ -106,7 +89,20 @@ export function HadithCard({ full = false }: { full?: boolean }) {
             </Button>
           )}
         </div>
-      </footer>
+      </header>
+
+      <section
+        aria-live="polite"
+        className={cn("min-h-0 flex-1 px-6 pt-2 pb-6", full && "mx-auto w-full max-w-3xl px-8 py-6")}
+      >
+        {hadith && <HadithText key={day} text={hadith.text} language={language} full={full} />}
+      </section>
+
+      {full && (
+        <footer className="px-5 pb-5">
+          <Shortcuts />
+        </footer>
+      )}
     </main>
   );
 }

@@ -26,7 +26,7 @@ export function BackgroundPicker({ settings, update, day, className }: Props) {
           <Palette />
         </Button>
       </PopoverTrigger>
-      <PopoverContent side="top" align="end" collisionPadding={12} aria-label="Background" className="w-[356px] p-3">
+      <PopoverContent align="end" collisionPadding={12} aria-label="Background" className="w-[356px] p-3">
         <Tabs value={settings.kind} onValueChange={(kind) => update({ kind: kind as BackgroundSettings["kind"] })}>
           <TabsList className="w-full">
             <TabsTrigger value="gradient">Gradient</TabsTrigger>

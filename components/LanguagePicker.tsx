@@ -18,7 +18,7 @@ export function LanguagePicker({ code, onChange, className }: Props) {
       >
         <Languages className="text-current" />
       </SelectTrigger>
-      <SelectContent position="popper" side="top" align="end" className="max-h-80">
+      <SelectContent position="popper" align="end" className="max-h-80">
         {LANGUAGES.map((l) => (
           <SelectItem key={l.code} value={l.code} lang={l.tag}>
             {l.name}
