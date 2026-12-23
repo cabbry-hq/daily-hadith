@@ -23,7 +23,7 @@ al-Bukhari or Sahih Muslim. The text is in `data/hadiths`, one file per
 language.
 
 To change the selection, edit `data/picks.json` on `main`, on GitHub's website if you like. It
-lists HadeethEnc ids in the order they are shown; the id is the number at the end of a hadith's
+lists HadeethEnc ids, in any order; the id is the number at the end of a hadith's
 link, `https://hadeethenc.com/en/browse/hadith/<id>`. `.github/workflows/hadiths.yml` then runs
 `pnpm fetch-hadiths` and commits the new `data/hadiths`. It changes nothing and fails, saying
 why, if a hadith isn't from Bukhari or Muslim or isn't translated into every language we have.
@@ -33,8 +33,14 @@ Run the workflow by hand with "all" ticked now and then to pick up corrections m
 The extension comes with a copy, and downloads the current file for the chosen language from
 GitHub at most every 6 hours (`lib/remote.ts`); the next new tab shows it. So the repository
 must stay public, and the files must keep their place and format for versions already installed.
-A new language still needs a release, because the language list is built in. Changing how many
-hadiths there are, or their order, also changes which one is shown today.
+A new language still needs a release, because the language list is built in.
+
+## Which hadith is shown
+
+Each day's hadith is drawn at random on that day, from the ones this person hasn't read yet
+(`lib/reading.ts`), so it can't be known before. The next arrow draws another unread one and the
+previous arrow goes back through those already read. Once all are read, it draws from the half
+read longest ago. What was read is kept only on the device.
 
 ## Backgrounds
 

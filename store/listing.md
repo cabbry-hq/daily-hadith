@@ -21,7 +21,8 @@ Item ID: `iehifndgldbgeggdfpojnhnhpiljooof`
 Daily Hadith replaces your new tab page with one authentic hadith a day, from Sahih al-Bukhari and Sahih Muslim.
 
 The hadith
-• A new hadith every day, with arrows to read the ones before and after
+• A new hadith every day, picked at random from the ones you haven't read
+• Arrows to read more, or go back to earlier ones
 • 60 languages, including Arabic, English, Bangla, Urdu, Turkish, Indonesian and French
 • Every hadith names its source and links to its page on HadeethEnc.com
 

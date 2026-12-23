@@ -27,12 +27,6 @@ export function dayNumber(date: Date): number {
   );
 }
 
-/** Every language file lists the same hadiths in the same order. */
-export function hadithForDay(hadiths: Hadith[], day: number): Hadith {
-  const n = hadiths.length;
-  return hadiths[((day % n) + n) % n]!;
-}
-
 const files = import.meta.glob<Hadith[]>("../data/hadiths/*.json", { import: "default" });
 type Loaded = { language: Language; hadiths: Hadith[] };
 const cache = new Map<string, Loaded>();

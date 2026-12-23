@@ -46,7 +46,7 @@ async function inParallel(items, limit, work) {
   return results;
 }
 
-// HadeethEnc ids, in the order they are shown, one a day.
+// HadeethEnc ids. The order doesn't matter: the extension draws them at random.
 let ids;
 try {
   ids = JSON.parse(await readFile(file("picks.json"), "utf8"));

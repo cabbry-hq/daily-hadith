@@ -50,16 +50,19 @@ for (const { url } of shortcuts) {
 await page.goto("chrome://extensions");
 const id = await page.evaluate(() => chrome.developerPrivate.getExtensionsInfo().then(([extension]) => extension.id));
 
-/** The page as it looks with these settings, on the day that shows hadith number `hadith`. */
+const picks = JSON.parse(fs.readFileSync(new URL("../data/picks.json", import.meta.url), "utf8"));
+
+/** The page as it looks with these settings, showing hadith number `hadith` of the list. */
 async function capture({ width = 1120, height = 640, hadith, language = "en", background, act }) {
   await page.setViewportSize({ width, height });
   const start = Date.UTC(2026, 0, 1, 12);
   const day = Math.floor(start / 86_400_000);
-  await page.clock.setFixedTime(start + ((((hadith - day) % 44) + 44) % 44) * 86_400_000);
+  await page.clock.setFixedTime(start);
+  const reading = { day, id: picks[hadith], seen: [picks[0], picks[hadith]] };
   await page.goto(`chrome-extension://${id}/newtab.html`);
   await page.evaluate((settings) => {
     for (const [key, value] of Object.entries(settings)) localStorage.setItem(key, JSON.stringify(value));
-  }, { language: { code: language }, background, shortcuts: { items: shortcuts } });
+  }, { language: { code: language }, background, shortcuts: { items: shortcuts }, reading });
   await page.reload();
   await page.locator("section [lang]").waitFor();
   await page.evaluate(() => document.fonts.ready);
