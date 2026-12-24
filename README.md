@@ -27,7 +27,8 @@ lists HadeethEnc ids, in any order; the id is the number at the end of a hadith'
 link, `https://hadeethenc.com/en/browse/hadith/<id>`. `.github/workflows/hadiths.yml` then runs
 `pnpm fetch-hadiths` and commits the new `data/hadiths`. It changes nothing and fails, saying
 why, if a hadith isn't from Bukhari or Muslim or isn't translated into every language we have.
-Run the workflow by hand with "all" ticked now and then to pick up corrections made by HadeethEnc.
+On the 1st of each month it downloads every text again, to pick up corrections made by HadeethEnc.
+Run it by hand with "all" ticked to do that sooner.
 
 **A change to `data/hadiths` on `main` reaches everyone without a release (from 1.1.0).**
 The extension comes with a copy, and downloads the current file for the chosen language from
